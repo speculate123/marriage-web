@@ -15,6 +15,7 @@
   const childMealCountEl = document.querySelector('select[name="child_meal_count"]');
   const specialRequestEl = document.querySelector('textarea[name="special_request"]');
   const blessingEl = document.querySelector('textarea[name="blessing"]');
+  const successDialogEl = document.getElementById("rsvp-success-dialog");
 
   if (
     !submitBtn ||
@@ -32,7 +33,8 @@
     !vegetarianCountEl ||
     !childMealCountEl ||
     !specialRequestEl ||
-    !blessingEl
+    !blessingEl ||
+    !successDialogEl
   ) {
     return;
   }
@@ -54,6 +56,14 @@
     statusEl.style.color = "rgb(144, 52, 1)";
     submitBtn.parentElement.appendChild(statusEl);
   }
+
+  statusEl.tabIndex = -1;
+  statusEl.setAttribute("role", "status");
+
+  successDialogEl.addEventListener("close", () => {
+    statusEl.focus({ preventScroll: true });
+    statusEl.scrollIntoView({ block: "nearest" });
+  });
 
   function setStatus(message, type) {
     statusEl.textContent = message;
@@ -309,6 +319,11 @@
       syncAttendanceFields();
 
       setStatus("送出成功，謝謝你的回覆。", "ok");
+      if (typeof successDialogEl.showModal === "function") {
+        successDialogEl.showModal();
+      } else {
+        window.alert("已收到你的回覆，謝謝你的祝福！");
+      }
     } catch (error) {
       console.error("RSVP submit failed:", error);
       setStatus("送出失敗，請確認設定或稍後再試。", "error");
