@@ -1,0 +1,151 @@
+.rsvp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0.5em 0;
+}
+
+.rsvp-actions > #rsvp-status {
+  flex: 0 0 100%;
+}
+
+.rsvp-actions > .rsvp-submit-button,
+.rsvp-actions > .rsvp-lookup-open {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.rsvp-actions > .rsvp-lookup-open {
+  box-sizing: border-box;
+  display: inline-block;
+  margin: 0.5em 0;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 1em;
+  background: #f6e7d8;
+  color: rgb(144, 52, 1);
+  font-family: 'LXGW WenKai TC', 'PingFang TC', 'Noto Serif TC', serif;
+  font-size: 128.571%;
+  line-height: 1.3;
+  letter-spacing: 2px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rsvp-lookup-open:focus-visible,
+.rsvp-lookup-dialog button:focus-visible,
+.rsvp-lookup-dialog input:focus-visible {
+  outline: 2px solid rgb(144, 52, 1);
+  outline-offset: 4px;
+}
+
+.rsvp-lookup-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 380px;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 28px 24px 24px;
+  overflow-y: auto;
+  border: 1px solid rgba(144, 52, 1, 0.15);
+  border-radius: 20px;
+  background: #fffaf3;
+  color: rgb(52, 54, 60);
+  font-family: 'LXGW WenKai TC', 'PingFang TC', 'Noto Serif TC', serif;
+  box-shadow: 0 16px 60px rgba(48, 30, 22, 0.2);
+}
+
+.rsvp-lookup-dialog:not([open]) {
+  display: none;
+}
+
+.rsvp-lookup-dialog::backdrop {
+  background: rgba(48, 30, 22, 0.45);
+}
+
+.rsvp-lookup-dialog h2 {
+  margin: 0 0 12px;
+  color: rgb(144, 52, 1);
+  font-size: 24px;
+  text-align: center;
+}
+
+.rsvp-lookup-dialog p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.rsvp-lookup-dialog label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.rsvp-lookup-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #cdbeb2;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+
+.rsvp-lookup-dialog input[aria-invalid="true"] {
+  border-color: #a12d21;
+}
+
+.rsvp-lookup-dialog #rsvp-lookup-status {
+  margin: 16px 0;
+  white-space: pre-line;
+}
+
+.rsvp-lookup-dialog #rsvp-lookup-status:empty {
+  margin: 12px 0;
+}
+
+.rsvp-lookup-dialog #rsvp-lookup-status[data-state="ok"] {
+  color: #2a783a;
+}
+
+.rsvp-lookup-dialog #rsvp-lookup-status[data-state="error"] {
+  color: #a12d21;
+}
+
+.rsvp-lookup-dialog-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.rsvp-lookup-dialog button {
+  flex: 1;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid rgb(144, 52, 1);
+  border-radius: 24px;
+  background: transparent;
+  color: rgb(144, 52, 1);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.rsvp-lookup-dialog button[type="submit"] {
+  background: rgb(144, 52, 1);
+  color: white;
+}
+
+.rsvp-lookup-dialog button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

@@ -50,6 +50,7 @@
 
   <link rel="stylesheet" href="./assets/vendor/1d4f44.paper.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=LXGW WenKai TC">
+  <link rel="stylesheet" href="./assets/lookup.css?v=20261222-phone-lookup">
   <style>
     .tn-yzk-fuid-text {
       font-family: 'LXGW WenKai TC'
@@ -1079,16 +1080,20 @@
                                   </section>
                                 </div>
                                 <p><br></p>
-                                <div class="tn-comp" style="position: static;"><a class="tn-link-a" title="xiumi"
+                                <div class="tn-comp rsvp-actions" style="position: static;">
+                                  <a class="tn-link-a rsvp-submit-button" title="xiumi"
                                     href="xiumish://form.opera/cubes/current/submit" target="">
                                     <section class="tn-comp-pin" style="margin: 0.5em 0px; text-align: center;">
                                       <div
-                                        style="display: inline-block; border-radius: 1em; background-color: rgb(144, 52, 1); padding: 5px 50px; color: rgb(255, 255, 255); font-size: 128.571%; line-height: 1.3; letter-spacing: 2px; font-family: 'LXGW WenKai TC';"
+                                        style="display: inline-block; box-sizing: border-box; width: 100%; border-radius: 1em; background-color: rgb(144, 52, 1); padding: 5px 0px; color: rgb(255, 255, 255); font-size: 128.571%; line-height: 1.3; letter-spacing: 2px; font-family: 'LXGW WenKai TC'; white-space: nowrap;"
                                         title="" class="tn-cell-text tn-yzk-font-on tn-yzk-fuid-text">
                                         <p><strong>提交Submit</strong></p>
                                       </div>
                                     </section>
-                                  </a></div>
+                                  </a>
+                                  <button id="rsvp-lookup-open" class="rsvp-lookup-open" type="button"
+                                    aria-haspopup="dialog" aria-controls="rsvp-lookup-dialog"><strong>查詢填寫紀錄</strong></button>
+                                </div>
                                 <p><br></p>
                                 <p><br></p>
                                 <div class="tn-comp" style="position: static;">
@@ -1224,8 +1229,24 @@
       <button type="submit" autofocus>好的</button>
     </form>
   </dialog>
+  <dialog id="rsvp-lookup-dialog" class="rsvp-lookup-dialog" aria-labelledby="rsvp-lookup-title"
+    aria-describedby="rsvp-lookup-help">
+    <h2 id="rsvp-lookup-title">查詢填寫紀錄</h2>
+    <p id="rsvp-lookup-help">輸入填表時留下的手機號碼。<br>家人代填的話，請輸入填表人的電話。</p>
+    <form id="rsvp-lookup-form" novalidate>
+      <label for="rsvp-lookup-phone">手機號碼</label>
+      <input id="rsvp-lookup-phone" name="lookup_phone" type="tel" inputmode="tel" autocomplete="tel"
+        placeholder="09xxxxxxxx" maxlength="24" required aria-describedby="rsvp-lookup-help rsvp-lookup-status">
+      <p id="rsvp-lookup-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="rsvp-lookup-dialog-actions">
+        <button id="rsvp-lookup-close" type="button">關閉</button>
+        <button id="rsvp-lookup-submit" type="submit">查詢</button>
+      </div>
+    </form>
+  </dialog>
   <script src="./assets/config.js"></script>
   <script src="./assets/app.js?v=20261201-success-dialog"></script>
+  <script src="./assets/lookup.js?v=20261222-phone-lookup"></script>
 </body>
 
 </html>
